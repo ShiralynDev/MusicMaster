@@ -38,6 +38,10 @@ cmake_minimum_required(VERSION 3.16)
 
     src/musicUtils/musicPlayer/musicPlayer.hpp
     src/musicUtils/musicPlayer/musicPlayer.cpp
+
+    src/player/player.cpp
+    src/player/player.hpp
+    src/player/player.ui
     
     src/songentry/songentry.cpp
     src/songentry/songentry.hpp

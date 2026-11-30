@@ -3,6 +3,7 @@
 #include "library/library/library.hpp"
 #include "musicUtils/musicFinder/musicFinder.hpp"
 #include "musicUtils/musicPlayer/musicPlayer.hpp"
+#include "src/player/player.hpp"
 #include "statusbar/statusbar.hpp"
 #include "ui_mainwindow.h"
 #include <QAction>
@@ -24,6 +25,7 @@ MainWindow::MainWindow(QWidget* parent)
     LibraryPage* libraryPage = new LibraryPage(this, musicFinder);
     AlbumListPage* albumListPage = new AlbumListPage(this);
     StatusBar* statusBar = new StatusBar(this, musicPlayer);
+    Player* player = new Player(this, musicPlayer);
 
     auto* layout = qobject_cast<QVBoxLayout*>(ui->centralwidget->layout());
     if (!layout) {
@@ -37,11 +39,12 @@ MainWindow::MainWindow(QWidget* parent)
 
     ui->stackedWidget->addWidget(libraryPage);
     ui->stackedWidget->addWidget(albumListPage);
+    ui->stackedWidget->addWidget(player);
 
     ui->stackedWidget->setCurrentWidget(libraryPage);
 
-    connect(ui->playerButton, &QPushButton::clicked, this, [this, libraryPage]() {
-        ui->stackedWidget->setCurrentWidget(nullptr);
+    connect(ui->playerButton, &QPushButton::clicked, this, [this, player]() {
+        ui->stackedWidget->setCurrentWidget(player);
     });
 
     connect(ui->libraryButton, &QPushButton::clicked, this, [this, libraryPage, musicFinder]() {
@@ -87,9 +90,9 @@ MainWindow::MainWindow(QWidget* parent)
                 musicPlayer->addToQueue(musicPlayer->albumUsedForQueue.songs.at(i));
                 if (&musicPlayer->albumUsedForQueue.songs.at(i) == song) {
                     musicPlayer->queueIndex = i;
-                    musicPlayer->playQueue();
                 }
             }
+            musicPlayer->playQueue();
         } else if (button == Qt::MouseButton::RightButton) {
             QMenu menu;
             QAction* addToQueueAction = menu.addAction("Add to queue");
