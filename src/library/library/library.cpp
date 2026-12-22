@@ -34,7 +34,7 @@ void LibraryPage::rebuild() {
         spacing = (availableWidth - (cardCount - 1) * cardWidth) / (cardCount - 2);
 
     int columns = qMax(1, (availableWidth + spacing) / (cardWidth + spacing));
-    QVector<Album>* albums = musicFinder->getAlbums();
+    QVector<Album>* albums = musicFinder->getAlbums(); // move to better place
 
     while (ui->libraryLayout->count() > 0) {
         QLayoutItem* item = ui->libraryLayout->takeAt(0);

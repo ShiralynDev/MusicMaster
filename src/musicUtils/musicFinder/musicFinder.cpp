@@ -4,6 +4,7 @@
 #include <QDirIterator>
 #include <QFileInfo>
 #include <QStandardPaths>
+#include <filesystem>
 #include <iostream>
 #include <qdiriterator.h>
 #include <qhashfunctions.h>
@@ -79,6 +80,9 @@ void MusicFinder::scanForSongs() {
                     filters,
                     QDir::Files,
                     QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
+
+    if (!it.hasNext())
+        return;
 
     Album album;
 
